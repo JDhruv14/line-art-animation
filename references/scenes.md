@@ -33,7 +33,17 @@ Put `inkDefs().filter` on the scene group, not the sky or glow.
 ## Day and night
 
 `palette(τ)` from `lib/daynight.ts`; call `applyPalette(svg, P)` each frame and keep
-`.pp { fill: var(--paper) }` in CSS. Things that follow time:
+`.pp { fill: var(--paper) }` in CSS. τ runs 0 midnight · 0.25 dawn · 0.5 noon · 0.75
+dusk — a brief that says "bright morning, 0.2" is describing brightness, not this scale.
+The ink flips while the paper is mid-dark, so right around τ 0.75 the whole card has
+almost no contrast: a passing second in a live cycle, but a card pinned there looks
+blank. Before you pin a τ (a title card, an interior), print the pair:
+
+```
+node --experimental-strip-types -e "import('./lib/daynight.ts').then(m => console.log(m.rgb(m.palette(0.72).paper), m.rgb(m.palette(0.72).ink)))"
+```
+
+Things that follow time:
 
 - **Windows**: a pane drawn before its lattice, filled `mix(paper, warm, lit)`, plus a
   radial glow. Give each its own on-threshold on `P.lamp` and some an off-time late at
@@ -46,6 +56,12 @@ Put `inkDefs().filter` on the scene group, not the sky or glow.
 
 Start the live component in the afternoon (τ ≈ 0.66) so a visitor sees dusk within a
 minute. Let the user drag the sun or moon along its arc to scrub time.
+
+`applyPalette` only sets `color` and `--paper`; it does not paint the card. A scene
+with a sky is covered by its gradient rect. An interior, or any card pinned at one τ,
+needs a full-viewBox `rect` with `fill: var(--paper)` before the scene group — otherwise
+blank areas show the card's fixed CSS background, and a night card's pale ink vanishes
+on it.
 
 ## People and traffic
 
