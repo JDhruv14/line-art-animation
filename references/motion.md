@@ -78,6 +78,12 @@ For interactions, key a few poses and blend between them over time
 channels). Ease each transition. Stop walking before gesturing (blend `go` to 0 over
 ~0.4 s), then resume. Typical durations: bow 2.6 s, hat tip 1.6 s, cat wake-up 8 s.
 
+Reach targets — a hand on a pole, feet on pedals, handing something over — must sit
+within `l1 + l2` of the limb's root. `joint()` clamps the joint to full extension but
+your code still draws the last segment to the target you passed, so anything beyond
+reach gets a stretched, ruler-straight limb. Move the figure or the prop, or clamp the
+endpoint along root → target.
+
 ## Time compression
 
 If a scene runs a day in 30 s, people still walk at natural speed. Compress what can
